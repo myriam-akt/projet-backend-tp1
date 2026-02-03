@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+    <h3 style="color: red;">Confirmer la suppression ?</h3>
+    <p>Livre : {{ book.title }}</p>
+    <form method="post">
+        <button type="submit">Oui, Supprimer</button>
+        <a href="/">Non, Annuler</a>
+    </form>
+{% endblock %}

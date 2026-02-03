@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Mes Livres</h2>
+
+    <form method="get">
+        <input type="text" name="search" placeholder="Rechercher..." value="{{ search }}">
+        <select name="author">
+            <option value="">-- Auteurs --</option>
+            {% for a in authors %}
+                <option value="{{ a }}" {% if a == author_filter %}selected{% endif %}>{{ a }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filtrer</button>
+        <a href="/">Reset</a>
+    </form>
+
+    <ul>
+        {% for book in books %}
+            <li>
+                <a href="/book/{{ book.id }}"><strong>{{ book.title }}</strong></a> 
+                ({{ book.author }})
+                <a href="/book/{{ book.id }}/edit">[Edit]</a>
+                <a href="/book/{{ book.id }}/delete" style="color:red">[X]</a>
+            </li>
+        {% else %}
+            <p>Aucun livre trouvé.</p>
+        {% endfor %}
+    </ul>
+
+    <div>
+        {% if page > 1 %} <a href="/?page={{ page-1 }}&search={{ search }}&author={{ author_filter }}">Précédent</a> {% endif %}
+        Page {{ page }} / {{ total_pages }}
+        {% if page < total_pages %} <a href="/?page={{ page+1 }}&search={{ search }}&author={{ author_filter }}">Suivant</a> {% endif %}
+    </div>
+{% endblock %}

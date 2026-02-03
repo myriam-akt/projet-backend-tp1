@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>{{ action }} un livre</h2>
+    <form method="post">
+        <label>Titre:</label><br>
+        <input type="text" name="title" value="{{ book.title }}" required><br><br>
+        
+        <label>Auteur:</label><br>
+        <input type="text" name="author" value="{{ book.author }}" required><br><br>
+        
+        <label>Description:</label><br>
+        <textarea name="desc">{{ book.desc }}</textarea><br><br>
+        
+        <button type="submit">Enregistrer</button>
+        <a href="/">Annuler</a>
+    </form>
+{% endblock %}
